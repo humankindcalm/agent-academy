@@ -1,0 +1,29 @@
+title: "[S3 E2] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for asking! Put the episode in the title, like [S3 E2]. Never paste API keys, passwords or personal data.
+  - type: input
+    id: episode
+    attributes:
+      label: Which episode?
+      placeholder: "S3 E2 · Your First Tiny RAG in Python"
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: What are you trying to do, and what happened?
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: The error message (the last lines are the most useful)
+      render: text
+  - type: input
+    id: system
+    attributes:
+      label: Your system
+      placeholder: "Windows 11, Python 3.15"

@@ -1,0 +1,19 @@
+title: "[Ask Sitara] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ask Sitara anything about AI agents. Each Saturday, one good question may be answered in the "Ask Sitara" bonus of Sitara's AI Week. We read questions in our own words and never show your username.
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+    validations:
+      required: true
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Permission
+      options:
+        - label: Humankind Labs may answer my question in a video, reworded and without my username.
+          required: true
