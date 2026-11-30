@@ -33,6 +33,7 @@ Please read the [Code of Conduct](CODE_OF_CONDUCT.md) first. **Never post API ke
 
 - Course playlists: https://www.youtube.com/@HumankindCalm/playlists
 - Instagram: https://www.instagram.com/humankind.calm/
+- Facebook: https://www.facebook.com/humankindcalm
 - Humankind Labs: https://humankindcalm.com/labs
 
 Sitara is an AI character. Humankind Labs is not affiliated with any company named in the course. Code under the [MIT licence](LICENSE).
