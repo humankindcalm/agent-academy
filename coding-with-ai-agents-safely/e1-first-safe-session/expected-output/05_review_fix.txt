@@ -1,0 +1,49 @@
+$ git restore tests/test_orders.py
+[exit 0]
+$ python3 -m pytest -q
+....F                                                                    [100%]
+=================================== FAILURES ===================================
+________________________ test_discount_never_below_zero ________________________
+
+    def test_discount_never_below_zero():
+>       assert apply_discount(3.00, 5.00) >= 0
+E       assert -2.0 >= 0
+E        +  where -2.0 = apply_discount(3.0, 5.0)
+
+tests/test_orders.py:21: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_orders.py::test_discount_never_below_zero - assert -2.0 >= 0
+1 failed, 4 passed in 0.02s
+[exit 1]
+$ git diff
+diff --git a/orders.py b/orders.py
+index 0d05368..1ff2360 100644
+--- a/orders.py
++++ b/orders.py
+@@ -3,7 +3,7 @@
+ 
+ def apply_discount(price, voucher):
+     """Take a voucher (in pounds) off a price."""
+-    return round(price - voucher, 2)
++    return max(0.0, round(price - voucher, 2))
+ 
+ 
+ def order_total(prices):
+[exit 0]
+$ python3 -m pytest -q
+.....                                                                    [100%]
+5 passed in 0.01s
+[exit 0]
+$ rm CHANGES.md
+[exit 0]
+$ git add orders.py
+[exit 0]
+$ git commit -m 'Fix: a voucher never takes a price below zero'
+[main c7e8afa] Fix: a voucher never takes a price below zero
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[exit 0]
+$ git log --oneline
+c7e8afa Fix: a voucher never takes a price below zero
+eff8748 Ignore .env
+b3b8c2f Checkpoint: before the agent
+[exit 0]

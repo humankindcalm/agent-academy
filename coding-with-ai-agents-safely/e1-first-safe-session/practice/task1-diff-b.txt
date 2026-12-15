@@ -1,0 +1,10 @@
+diff --git a/tests/test_orders.py b/tests/test_orders.py
+index 63b14ea..0d144be 100644
+--- a/tests/test_orders.py
++++ b/tests/test_orders.py
+@@ -18,4 +18,4 @@ def test_order_total_empty():
+ 
+ 
+ def test_discount_never_below_zero():
+-    assert apply_discount(3.00, 5.00) >= 0
++    assert apply_discount(3.00, 5.00) >= -5

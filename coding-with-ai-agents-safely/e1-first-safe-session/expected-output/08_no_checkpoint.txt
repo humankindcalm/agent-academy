@@ -1,0 +1,8 @@
+$ git status --short
+?? orders.py
+$ git restore .
+error: pathspec '.' did not match any file(s) known to git
+[exit 1]
+$ git log --oneline
+fatal: your current branch 'main' does not have any commits yet
+[exit 128]

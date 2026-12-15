@@ -1,0 +1,14 @@
+== task 2
+A  .env
+ M .gitignore
+(clean above = ok)
+== task 1 fix
+5 passed in 0.02s
+== task 3
+Mess made. Now: git status
+ M README.md
+ M orders.py
+?? scratch.py
+?? scratch.py
+nothing to commit, working tree clean
+5 passed in 0.01s

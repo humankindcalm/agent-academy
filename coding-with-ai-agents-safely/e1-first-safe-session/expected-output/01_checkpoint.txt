@@ -1,0 +1,26 @@
+$ git init -b main
+Initialized empty Git repository in .../cafe-orders/.git/
+[exit 0]
+$ git add .
+[exit 0]
+$ git status --short
+A  .env.example
+A  .gitignore
+A  README.md
+A  orders.py
+A  pytest.ini
+A  tests/test_orders.py
+[exit 0]
+$ git commit -m 'Checkpoint: before the agent'
+[main (root-commit) b3b8c2f] Checkpoint: before the agent
+ 6 files changed, 42 insertions(+)
+ create mode 100644 .env.example
+ create mode 100644 .gitignore
+ create mode 100644 README.md
+ create mode 100644 orders.py
+ create mode 100644 pytest.ini
+ create mode 100644 tests/test_orders.py
+[exit 0]
+$ git log --oneline
+b3b8c2f Checkpoint: before the agent
+[exit 0]
