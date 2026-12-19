@@ -1,0 +1,6 @@
+{
+  "Ella": [
+    "Laptop: ThinkPad T14",
+    "VPN error on Tuesday was fixed by restarting the VPN app"
+  ]
+}

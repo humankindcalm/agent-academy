@@ -1,0 +1,3 @@
+Saved for Ella: Laptop: ThinkPad T14
+Saved for Ella: VPN error on Tuesday was fixed by restarting the VPN app
+['Laptop: ThinkPad T14', 'VPN error on Tuesday was fixed by restarting the VPN app']

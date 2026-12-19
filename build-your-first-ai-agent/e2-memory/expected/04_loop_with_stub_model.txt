@@ -1,0 +1,3 @@
+[tool: recall({'person': 'Ella'})]
+Helpdesk: (class example) Same VPN error on your ThinkPad T14? Last time restarting the VPN app fixed it.
+messages in short-term memory: 4

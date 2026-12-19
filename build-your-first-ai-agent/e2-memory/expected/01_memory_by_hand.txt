@@ -1,0 +1,4 @@
+Saved for Ella: Laptop: ThinkPad T14
+Saved for Ella: VPN error on Tuesday was fixed by restarting the VPN app
+Refused: that looks private (a password, PIN, salary or card number). Not saved.
+['Laptop: ThinkPad T14', 'VPN error on Tuesday was fixed by restarting the VPN app']
