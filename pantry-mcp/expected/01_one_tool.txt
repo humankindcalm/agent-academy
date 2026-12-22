@@ -1,0 +1,2 @@
+Tools: ['list_pantry']
+Pantry: pasta, tomatoes, garlic, spinach, eggs
