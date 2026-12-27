@@ -1,0 +1,8 @@
+.env
+.venv/
+__pycache__/
+inbox.json
+calendar.json
+tasks.db
+drafts.json
+sent.json

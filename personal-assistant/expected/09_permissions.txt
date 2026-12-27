@@ -1,0 +1,9 @@
+# Real run, 26 Dec 2026 (IST), Python 3.13.18 (Linux), anthropic 2.25.0, openai 3.76.1, in the order taught (step 14 of 22, see RUN-ORDER.txt)
+# Windows (PowerShell), typed one line at a time: python -c "import tools; [print(f'{k:16} {v}') for k, v in tools.PERMISSIONS.items()]"
+(.venv) $ python -c "import tools; [print(f'{k:16} {v}') for k, v in tools.PERMISSIONS.items()]"
+read inbox       yes (read-only)
+read calendar    yes (read-only)
+add tasks        yes (tasks.db only)
+draft replies    yes (drafts.json only)
+send email       only after you type yes
+delete anything  never (no tool exists)

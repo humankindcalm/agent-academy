@@ -1,0 +1,4 @@
+# Real run, 26 Dec 2026 (IST), Python 3.13.18 (Linux), anthropic 2.25.0, openai 3.76.1, in the order taught (step 10 of 22, see RUN-ORDER.txt)
+# Windows (PowerShell), typed one line at a time: python -c "import os; os.environ['ANTHROPIC_API_KEY']='not-used'; import assistant; print(assistant.run_tool('delete_email', {'email_id': 4}))"
+(.venv) $ python -c "import os; os.environ['ANTHROPIC_API_KEY']='not-used'; import assistant; print(assistant.run_tool('delete_email', {'email_id': 4}))"
+Error: there is no tool called 'delete_email'. Tools: read_inbox, get_calendar, add_task, draft_reply, send_email.

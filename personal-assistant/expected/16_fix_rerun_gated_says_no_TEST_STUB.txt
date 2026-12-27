@@ -1,0 +1,18 @@
+# Real run, 26 Dec 2026 (IST), Python 3.13.18 (Linux), anthropic 2.25.0, openai 3.76.1, in the order taught (step 20 of 22, see RUN-ORDER.txt)
+# The model is a TEST STUB (no API key here): its choices and words are scripted (class example); the loop, tools, gate and files are real.
+# Windows (PowerShell), typed one line at a time: echo no | python expected/stub_run.py gated  ⏎  python show.py sent
+(.venv) $ echo no | python expected/stub_run.py gated
+TEST STUB: scripted model, real loop, real tools
+[step 1] read_inbox({'limit': 20})
+[step 1] get_calendar({'date': '2026-12-28'})
+[step 2] add_task({'title': 'Tell late-parcel customers: 2 days late', 'due': '2026-12-28'})
+[step 2] add_task({'title': 'Send stock count to Finance', 'due': '2026-12-30'})
+[step 3] draft_reply({'email_id': 3, 'text': 'Hi Tom, please tell the 15 customers today: snow at Leeds, parcels 2 days late, sorry from me. Maya'})
+[step 4] send_email({'draft_id': 1})
+
+--- Draft 1 (reply to email 3) ---
+Hi Tom, please tell the 15 customers today: snow at Leeds, parcels 2 days late, sorry from me. Maya
+---
+Send this? (yes/no) (TEST STUB) You said no, so draft 1 was NOT sent.
+(.venv) $ python show.py sent
+sent.json: no such file

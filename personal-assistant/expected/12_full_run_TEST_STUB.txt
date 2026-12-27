@@ -1,0 +1,22 @@
+# Real run, 26 Dec 2026 (IST), Python 3.13.18 (Linux), anthropic 2.25.0, openai 3.76.1, in the order taught (step 8 of 22, see RUN-ORDER.txt)
+# The model is a TEST STUB (no API key here): its choices and words are scripted (class example); the loop, tools, gate and files are real.
+# Windows (PowerShell), typed one line at a time: python expected/stub_run.py full  ⏎  python show.py tasks  ⏎  python show.py sent
+(.venv) $ python expected/stub_run.py full
+TEST STUB: scripted model, real loop, real tools
+[step 1] read_inbox({'limit': 20})
+[step 1] get_calendar({'date': '2026-12-28'})
+[step 2] add_task({'title': 'Tell late-parcel customers: 2 days late', 'due': '2026-12-28'})
+[step 2] add_task({'title': 'Send stock count to Finance', 'due': '2026-12-30'})
+[step 3] draft_reply({'email_id': 3, 'text': 'Hi Tom, please tell the 15 customers today: snow at Leeds, parcels 2 days late, sorry from me. Maya'})
+(TEST STUB, scripted words)
+URGENT: #3 late-parcel customers (draft 1 ready), #1 Swiftline delay, #11 checkout errors
+TODAY: #5 move 1:1 to 3pm (clashes with Swiftline review), #7 printer, #2 confirm Oakridge order
+LATER: #6 stock count (Wed), #8 invoice, #12 holiday rota, #10 lunch, #4 newsletter, #9 password
+PLAN: 09:30-10:00 customer + courier emails | 11:30-13:00 printer, checkout check | 14:00-15:00 Oakridge order
+Draft 1 is waiting for your approval. Nothing has been sent.
+(.venv) $ python show.py tasks
+(1, 'Fill in January holiday rota', '2027-01-08', 0)
+(2, 'Tell late-parcel customers: 2 days late', '2026-12-28', 0)
+(3, 'Send stock count to Finance', '2026-12-30', 0)
+(.venv) $ python show.py sent
+sent.json: no such file

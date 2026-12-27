@@ -1,0 +1,7 @@
+# Real run, 26 Dec 2026 (IST), Python 3.13.18 (Linux), anthropic 2.25.0, openai 3.76.1, in the order taught (step 3 of 22, see RUN-ORDER.txt)
+# Windows (PowerShell), typed one line at a time: python -c "import tools; print(tools.add_task('Call Swiftline about the Leeds parcels', '2026-12-28'))"  ⏎  python show.py tasks
+(.venv) $ python -c "import tools; print(tools.add_task('Call Swiftline about the Leeds parcels', '2026-12-28'))"
+Task added: Call Swiftline about the Leeds parcels (due 2026-12-28)
+(.venv) $ python show.py tasks
+(1, 'Fill in January holiday rota', '2027-01-08', 0)
+(2, 'Call Swiftline about the Leeds parcels', '2026-12-28', 0)

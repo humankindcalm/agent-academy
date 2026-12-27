@@ -1,0 +1,24 @@
+Every expected file, in the exact order the lesson runs them (one fresh folder, one run, 26 Dec 2026 IST).
+Re-run: python3 rerun.py (writer's tool, kept in script-src/).
+ 1. 01_make_test_data.txt
+ 2. 02_read_tools.txt
+ 3. 03_add_task.txt
+ 4. 04_draft_reply.txt
+ 5. 11_mistake_no_venv_ModuleNotFoundError.txt
+ 6. 10_missing_key_error.txt
+ 7. 01b_reset_before_full_run.txt
+ 8. 12_full_run_TEST_STUB.txt
+ 9. 14_max_steps_TEST_STUB.txt
+10. 08_unknown_tool_guard.txt
+11. 05_gate_no.txt
+12. 06_gate_yes.txt
+13. 07_gate_typo_YES_please.txt
+14. 09_permissions.txt
+15. 01c_reset_before_gated_loop.txt
+16. 15_gate_inside_loop_says_no_TEST_STUB.txt
+17. 01d_reset_before_break_it.txt
+18. 13_break_it_no_gate_TEST_STUB.txt
+19. 01e_reset_in_the_fix.txt
+20. 16_fix_rerun_gated_says_no_TEST_STUB.txt
+21. 01f_reset_before_openai.txt
+22. 17_openai_gate_says_no_TEST_STUB.txt

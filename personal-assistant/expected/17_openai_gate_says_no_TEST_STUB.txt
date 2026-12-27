@@ -1,0 +1,15 @@
+# Real run, 26 Dec 2026 (IST), Python 3.13.18 (Linux), anthropic 2.25.0, openai 3.76.1, in the order taught (step 22 of 22, see RUN-ORDER.txt)
+# TEST STUB: the REAL OpenAI Python library, with scripted HTTP replies (no network, no model, no key). Needs: pip install -r requirements-openai.txt
+# Windows (PowerShell), typed one line at a time: echo no | python expected/stub_run_openai.py  ⏎  python show.py sent
+(.venv) $ echo no | python expected/stub_run_openai.py
+[step 1] read_inbox({'limit': 20})
+[step 2] draft_reply({'email_id': 3, 'text': 'Hi Tom, please tell the 15 customers their parcels are 2 days late. Maya'})
+[step 3] send_email({'draft_id': 1})
+
+--- Draft 1 (reply to email 3) ---
+Hi Tom, please tell the 15 customers their parcels are 2 days late. Maya
+---
+Send this? (yes/no) (scripted) Draft 1 is saved but NOT sent, because you said no.
+(stub checks: 4 requests; tools sent = ['read_inbox', 'get_calendar', 'add_task', 'draft_reply', 'send_email']; last request has 3 tool results)
+(.venv) $ python show.py sent
+sent.json: no such file

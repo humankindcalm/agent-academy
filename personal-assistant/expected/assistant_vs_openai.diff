@@ -1,0 +1,66 @@
+--- assistant.py	2026-12-25 19:49:05.749891000 +0000
++++ assistant_openai.py	2026-12-25 20:21:02.711356000 +0000
+@@ -1,16 +1,16 @@
+-"""Build Your Own Personal AI Assistant.  Run:  python assistant.py
+-Claude decides which tool to use. Our code runs the tool and enforces the rules."""
++"""Build Your Own Personal AI Assistant, OpenAI API version.  Run:  python assistant_openai.py
++The model decides which tool to use. Our code runs the tool and enforces the rules."""
+ import json
+ 
+-import anthropic
++import openai
+ from dotenv import load_dotenv
+ 
+ import tools
+ 
+-load_dotenv()                   # reads ANTHROPIC_API_KEY from your .env file
+-client = anthropic.Anthropic()
++load_dotenv()                   # reads OPENAI_API_KEY from your .env file
++client = openai.OpenAI()
+ 
+-MODEL = "claude-opus-5-6"
++MODEL = "gpt-6.1-terra"          # a GPT model: to verify against OpenAI's models list on build day
+ MAX_STEPS = 10                  # stop condition: never loop forever
+ TODAY = "2026-12-28"
+ SYSTEM = (f"You are the personal assistant of Maya, operations lead at an online shop. Today is {TODAY}. "
+@@ -19,6 +19,8 @@
+         "add tasks, and draft replies to anything urgent.")
+ RUN = {"read_inbox": tools.read_inbox, "get_calendar": tools.get_calendar, "add_task": tools.add_task,
+        "draft_reply": tools.draft_reply, "send_email": tools.send_email}
++TOOLS = [{"type": "function", "function": {"name": t["name"], "description": t["description"],
++          "parameters": t["input_schema"]}} for t in tools.TOOLS]   # same tools, OpenAI format
+ 
+ 
+ def run_tool(name, tool_input):
+@@ -28,20 +30,18 @@
+ 
+ 
+ def run_assistant(task):
+-    messages = [{"role": "user", "content": task}]
++    messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": task}]
+     for step in range(1, MAX_STEPS + 1):
+-        response = client.messages.create(model=MODEL, max_tokens=16000, system=SYSTEM,
+-                                          tools=tools.TOOLS, messages=messages)
+-        messages.append({"role": "assistant", "content": response.content})
+-        if response.stop_reason != "tool_use":       # Claude is finished
+-            return "".join(b.text for b in response.content if b.type == "text")
+-        results = []
+-        for block in response.content:
+-            if block.type == "tool_use":
+-                print(f"[step {step}] {block.name}({block.input})")
+-                results.append({"type": "tool_result", "tool_use_id": block.id,
+-                                "content": run_tool(block.name, block.input)})
+-        messages.append({"role": "user", "content": results})
++        response = client.chat.completions.create(model=MODEL, tools=TOOLS, messages=messages)
++        message = response.choices[0].message
++        messages.append(message)
++        if not message.tool_calls:                    # the model is finished
++            return message.content
++        for call in message.tool_calls:
++            args = json.loads(call.function.arguments)
++            print(f"[step {step}] {call.function.name}({args})")
++            messages.append({"role": "tool", "tool_call_id": call.id,
++                             "content": run_tool(call.function.name, args)})
+     return f"Stopped after {MAX_STEPS} steps (safety limit)."
+ 
+ 

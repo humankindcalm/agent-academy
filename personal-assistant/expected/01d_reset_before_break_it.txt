@@ -1,0 +1,7 @@
+# Real run, 26 Dec 2026 (IST), Python 3.13.18 (Linux), anthropic 2.25.0, openai 3.76.1, in the order taught (step 17 of 22, see RUN-ORDER.txt)
+# Windows (PowerShell), typed one line at a time: python make_test_data.py
+(.venv) $ python make_test_data.py
+inbox.json: 12 emails
+calendar.json: 6 meetings on 2026-12-28
+tasks.db: 1 task to start with
+drafts.json, sent.json: cleared (fresh start)

@@ -1,0 +1,8 @@
+# Real run, 26 Dec 2026 (IST), Python 3.13.18 (Linux), anthropic 2.25.0, openai 3.76.1, in the order taught (step 5 of 22, see RUN-ORDER.txt)
+# New terminal, venv NOT activated. The File line shows our test folder; on screen it is trimmed (each viewer's path differs).
+# Windows (PowerShell), typed one line at a time: python assistant.py
+$ python3 assistant.py
+Traceback (most recent call last):
+  File "/tmp/pa-code/assistant.py", line 5, in <module>
+    import anthropic
+ModuleNotFoundError: No module named 'anthropic'

@@ -1,0 +1,12 @@
+# Real run, 26 Dec 2026 (IST), Python 3.13.18 (Linux), anthropic 2.25.0, openai 3.76.1, in the order taught (step 4 of 22, see RUN-ORDER.txt)
+# Windows (PowerShell), typed one line at a time: python -c "import tools; print(tools.draft_reply(3, 'Hi Tom, please tell the customers their parcels are 2 days late, sorry from me. Maya'))"  ⏎  python show.py drafts
+(.venv) $ python -c "import tools; print(tools.draft_reply(3, 'Hi Tom, please tell the customers their parcels are 2 days late, sorry from me. Maya'))"
+Draft 1 saved. NOT sent.
+(.venv) $ python show.py drafts
+[
+  {
+    "id": 1,
+    "email_id": 3,
+    "text": "Hi Tom, please tell the customers their parcels are 2 days late, sorry from me. Maya"
+  }
+]

@@ -1,0 +1,8 @@
+# Real run, 26 Dec 2026 (IST), Python 3.13.18 (Linux), anthropic 2.25.0, openai 3.76.1, in the order taught (step 13 of 22, see RUN-ORDER.txt)
+# Windows (PowerShell), typed one line at a time: echo 'yes please' | python -c "import tools; print(tools.send_email(1))"
+(.venv) $ echo 'yes please' | python -c "import tools; print(tools.send_email(1))"
+
+--- Draft 1 (reply to email 3) ---
+Hi Tom, please tell the 15 customers today: snow at Leeds, parcels 2 days late, sorry from me. Maya
+---
+Send this? (yes/no) Not sent. The human said no.

@@ -1,0 +1,51 @@
+# Real run, 26 Dec 2026 (IST), Python 3.13.18 (Linux), anthropic 2.25.0, openai 3.76.1, in the order taught (step 6 of 22, see RUN-ORDER.txt)
+# venv active, but no .env file and no ANTHROPIC_API_KEY set. On screen: the last line only.
+# Windows (PowerShell), typed one line at a time: python assistant.py
+(.venv) $ python assistant.py
+Traceback (most recent call last):
+  File "/tmp/pa-code/assistant.py", line 49, in <module>
+    print(run_assistant(TASK))
+          ~~~~~~~~~~~~~^^^^^^
+  File "/tmp/pa-code/assistant.py", line 33, in run_assistant
+    response = client.messages.create(model=MODEL, max_tokens=16000, system=SYSTEM,
+                                      tools=tools.TOOLS, messages=messages)
+  File "/tmp/pa-venv/lib/python3.13/site-packages/anthropic/_utils/_utils.py", line 294, in wrapper
+    return func(*args, **kwargs)
+  File "/tmp/pa-venv/lib/python3.13/site-packages/anthropic/resources/messages/messages.py", line 1323, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/v1/messages",
+        ^^^^^^^^^^^^^^^
+    ...<30 lines>...
+        stream_cls=Stream[RawMessageStreamEvent],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/pa-venv/lib/python3.13/site-packages/anthropic/_base_client.py", line 1845, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/pa-venv/lib/python3.13/site-packages/anthropic/_base_client.py", line 1367, in request
+    return self._request(cast_to, options, stream=stream, stream_cls=stream_cls)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/pa-venv/lib/python3.13/site-packages/anthropic/_base_client.py", line 1401, in _request
+    response, prepared = self._attempt_request(
+                         ~~~~~~~~~~~~~~~~~~~~~^
+        _keep_client_header_params(model_copy(input_options)),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        call=call,
+        ^^^^^^^^^^
+    )
+    ^
+  File "/tmp/pa-venv/lib/python3.13/site-packages/anthropic/_base_client.py", line 1567, in _attempt_request
+    request = self._build_request(options, retries_taken=retries_taken)
+  File "/tmp/pa-venv/lib/python3.13/site-packages/anthropic/_base_client.py", line 730, in _build_request
+    headers = self._build_headers(options, retries_taken=retries_taken)
+  File "/tmp/pa-venv/lib/python3.13/site-packages/anthropic/_base_client.py", line 651, in _build_headers
+    self._validate_headers(headers, omitted)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/tmp/pa-venv/lib/python3.13/site-packages/anthropic/_client.py", line 381, in _validate_headers
+    raise TypeError(
+        '"Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for the `Authorization` header to be explicitly omitted"'
+    )
+TypeError: "Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for the `Authorization` header to be explicitly omitted"
